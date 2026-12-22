@@ -20,7 +20,7 @@ def ask(text=None, audio=None):
     r = requests.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={KEY}",
         json={"contents": [{"parts": parts}]}, timeout=120)
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    return str(r.json()) if "candidates" not in r.json() else r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 def chunks(text, size):
     parts, cur = [], ""
